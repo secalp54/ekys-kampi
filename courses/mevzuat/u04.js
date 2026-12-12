@@ -1,0 +1,96 @@
+// Ünite 4 · 657 sayılı Devlet Memurları Kanunu: disiplin ve görevden uzaklaştırma.
+
+export const unit = {
+  n: 4,
+  title: '657 DMK: disiplin',
+  short: 'Ceza, süre, itiraz',
+  color: '#A23B5B',
+  e: '⚠️',
+  cards: [
+    { id: 'm4-bes', e: '🪜', t: 'Beş disiplin cezası', p: 64,
+      s: ['**Madde 125** beş disiplin cezası sayar. Hafiften ağıra doğru sıralanır.',
+          'Uyarma ve **kınama**.',
+          'Aylıktan kesme.',
+          'Kademe ilerlemesinin durdurulması.',
+          'Devlet memurluğundan çıkarma.'],
+      q: 'En hafif ve en ağır disiplin cezası hangileridir?', a: 'En hafif uyarma, en ağır Devlet memurluğundan çıkarma',
+      h: 'U-K-A-K-Ç: Uyar, Kına, Aylık kes, Kademe durdur, Çıkar.' },
+    { id: 'm4-tanim', e: '📏', t: 'Cezaların anlamı', p: 64,
+      s: ['**Uyarma**, daha dikkatli olması gerektiğinin yazıyla bildirilmesidir.',
+          '**Kınama**, kusurlu olduğunun yazıyla bildirilmesidir.',
+          'Aylıktan kesme, brüt aylıktan otuzda bir ile sekizde bir arası kesintidir.',
+          'Kademe durdurma, kademe ilerlemesinin 1 ile 3 yıl durdurulmasıdır.',
+          'Çıkarma, bir daha memurluğa atanmamak üzere memurluktan çıkarmaktır.'],
+      q: 'Aylıktan kesme cezasında brüt aylıktan ne kadar kesinti yapılır?', a: '1/30 ile 1/8 arası',
+      h: 'Uyarma = dikkat et. Kınama = kusurlusun.',
+      x: ['✅ "Daha dikkatli olmalısınız" yazısı **uyarma**dır.',
+          '✅ "Kusurlu bulundunuz" yazısı **kınama**dır.'] },
+    { id: 'm4-zaman', e: '⏱️', t: '🆕 Zamanaşımı', p: 67,
+      s: ['**Madde 127** süreleri belirler. Fiilin öğrenildiği tarihten itibaren sayılır.',
+          'İlk dört cezada **bir ay** içinde soruşturmaya başlanmalıdır.',
+          'Memurluktan çıkarmada **altı ay** içinde kovuşturmaya başlanmalıdır.',
+          'Fiilden itibaren iki yıl içinde ceza verilmezse yetki zamanaşımına uğrar.',
+          'Bu iki yıl fıkrası Ocak 2026’da değişti.'],
+      q: 'Kınama gerektiren fiili öğrenen amir kaç gün içinde soruşturmaya başlamalıdır?', a: 'Bir ay içinde',
+      h: '1 ay, 6 ay, 2 yıl.' },
+    { id: 'm4-karar', e: '📅', t: 'Karar süreleri', p: 68,
+      s: ['**Madde 128**: Uyarma, kınama ve aylıktan kesme **15 gün** içinde verilir.',
+          'Süre soruşturmanın tamamlandığı günden başlar.',
+          'Kademe durdurmada dosya 15 gün içinde disiplin kuruluna gider.',
+          'Kurul dosyayı aldıktan sonra **30 gün** içinde karar verir.',
+          'Memurluktan çıkarmada yüksek disiplin kurulu en çok altı ayda karar verir.'],
+      q: 'Disiplin kurulu kademe durdurma dosyasını aldıktan sonra kaç gün içinde karar verir?', a: '30 gün',
+      h: 'Amir 15 gün. Kurul 30 gün. Yüksek kurul 6 ay.' },
+    { id: 'm4-savunma', e: '🗣️', t: 'Savunma hakkı', p: 69,
+      s: ['**Madde 130**: Savunması alınmadan memura disiplin cezası verilemez.',
+          'Savunma için en az **7 gün** süre verilir.',
+          'Bu sürede savunma yapmayan memur savunma hakkından **vazgeçmiş** sayılır.',
+          'Aynı ilke Anayasa’nın 129. maddesinde de var.'],
+      q: 'Savunma için memura en az kaç gün süre verilir?', a: '7 gün',
+      h: 'Savunmasız ceza yok. Süre en az 7 gün.' },
+    { id: 'm4-itiraz', e: '📮', t: 'İtiraz', p: 70,
+      s: ['**Madde 135**: Uyarma, kınama ve aylıktan kesmeye **disiplin kuruluna** itiraz edilir.',
+          'Kademe durdurmaya **yüksek disiplin kuruluna** itiraz edilir.',
+          'İtiraz süresi kararın tebliğinden itibaren **7 gündür**.',
+          'İtiraz mercii 30 gün içinde karar verir.',
+          'Süresinde itiraz edilmeyen ceza kesinleşir.'],
+      q: 'Kademe ilerlemesinin durdurulması cezasına nereye itiraz edilir?', a: 'Yüksek disiplin kuruluna',
+      h: 'Hafif üç ceza: disiplin kurulu. Kademe: yüksek kurul. Süre 7 gün.' },
+    { id: 'm4-uzak', e: '🚪', t: 'Görevden uzaklaştırma', p: 71,
+      s: ['**Madde 137**: Görevden uzaklaştırma bir ceza değildir.',
+          'Görevde kalması sakıncalı memur için alınan **ihtiyati tedbirdir**, yani önlemdir.',
+          'Soruşturmanın her aşamasında alınabilir.',
+          '**Madde 145**: Disiplin sebebiyle en çok **3 ay** sürer.',
+          'Süre bitince karar yoksa memur görevine başlatılır.'],
+      q: 'Disiplin kovuşturması sebebiyle görevden uzaklaştırma en çok ne kadar sürer?', a: '3 ay',
+      h: 'Tedbir, ceza değil. Disiplinde 3 ay.' },
+    { id: 'm4-yetki', e: '🔑', t: 'Kim uzaklaştırabilir?', p: 71,
+      s: ['**Madde 138** görevden uzaklaştırmaya yetkili olanları sayar.',
+          'Atamaya yetkili amirler.',
+          'Bakanlık ve genel müdürlük müfettişleri.',
+          'İllerde **valiler**, ilçelerde **kaymakamlar**.',
+          'İlçe idare şube başkanı için kaymakam valinin onayını almalıdır.'],
+      q: 'İlçe idare şube başkanını görevden uzaklaştırmak için kaymakam kimin muvafakatini almalıdır?', a: 'Valinin',
+      h: 'Atayan, müfettiş, vali, kaymakam.' },
+  ],
+};
+
+export const rows = `
+4|64|Ceza sırası|657 sayılı Kanun’daki disiplin cezaları hafiften ağıra doğru hangi seçenekte doğru sıralanmıştır?|Uyarma, kınama, aylıktan kesme, kademe ilerlemesinin durdurulması, Devlet memurluğundan çıkarma|Kınama, uyarma, aylıktan kesme, kademe durdurma, çıkarma|Uyarma, aylıktan kesme, kınama, kademe durdurma, çıkarma|Uyarma, kınama, kademe durdurma, aylıktan kesme, çıkarma|Madde 125 cezaları bu sırayla sayar.
+4|64|Uyarma|Memura görevinde ve davranışlarında daha dikkatli olması gerektiğinin yazıyla bildirilmesi hangi cezadır?|Uyarma|Kınama|Aylıktan kesme|Kademe ilerlemesinin durdurulması|Madde 125/A uyarmayı bu şekilde tanımlar.
+4|64|Kınama|Memura görevinde ve davranışlarında kusurlu sayıldığının yazıyla bildirilmesi hangi cezadır?|Kınama|Uyarma|Aylıktan kesme|Kademe ilerlemesinin durdurulması|Madde 125/B kınamayı bu şekilde tanımlar.
+4|65|Aylıktan kesme|Aylıktan kesme cezasında memurun brüt aylığından ne kadar kesinti yapılır?|1/30 – 1/8|1/10 – 1/4|1/8 – 1/4|1/30 – 1/15|Madde 125/C’ye göre brüt aylıktan 1/30 – 1/8 arası kesinti yapılır.
+4|65|Kademe durdurma|Kademe ilerlemesinin durdurulması cezasında kademe ilerlemesi ne kadar süre durdurulur?|1 – 3 yıl|6 ay – 1 yıl|1 – 2 yıl|2 – 5 yıl|Madde 125/D’ye göre fiilin ağırlığına göre 1 – 3 yıl durdurulur.
+4|67|Zamanaşımı|Memurluktan çıkarma cezasını gerektiren fiilin öğrenilmesinden itibaren kaç ay içinde disiplin kovuşturmasına başlanmalıdır?|6|1|3|12|Madde 127/b’ye göre altı ay içinde başlanmazsa yetki zamanaşımına uğrar.
+4|67|Zamanaşımı|Uyarma cezasını gerektiren fiilin öğrenilmesinden itibaren ne kadar süre içinde soruşturmaya başlanmalıdır?|Bir ay|On beş gün|İki ay|Altı ay|Madde 127/a’ya göre ilk dört cezada bir ay içinde soruşturmaya başlanmalıdır.
+4|67|İki yıl|657 md. 127’ye göre disiplin cezasını gerektiren fiilin işlendiği tarihten itibaren kaç yıl içinde ceza verilmezse ceza verme yetkisi zamanaşımına uğrar?|2|1|3|5|23 Ocak 2026’da değişen fıkraya göre bu süre iki yıldır.
+4|68|Karar süresi|Disiplin amirleri uyarma, kınama ve aylıktan kesme cezalarını soruşturmanın tamamlandığı günden itibaren kaç gün içinde vermek zorundadır?|15|7|30|45|Madde 128’e göre bu süre 15 gündür.
+4|68|Kurul süresi|Kademe ilerlemesinin durdurulması cezası için dosyayı alan disiplin kurulu kaç gün içinde kararını bildirir?|30|15|45|60|Madde 128’e göre disiplin kurulu dosyayı aldığı tarihten itibaren 30 gün içinde karar verir.
+4|69|Savunma|657 sayılı Kanun’a göre disiplin soruşturmasında memura savunma için en az kaç gün süre verilir?|7|3|10|15|Madde 130’a göre savunma süresi 7 günden az olamaz.
+4|69|Savunma yapmama|Verilen süre içinde savunmasını yapmayan memur için hangisi doğrudur?|Savunma hakkından vazgeçmiş sayılır|Ceza verilemez|Süre kendiliğinden uzar|Soruşturma düşer|Madde 130’a göre süresinde savunma yapmayan memur savunma hakkından vazgeçmiş sayılır.
+4|70|İtiraz mercii|Aylıktan kesme cezasına nereye itiraz edilir?|Disiplin kuruluna|Yüksek disiplin kuruluna|İdare mahkemesine|Valiliğe|Madde 135’e göre uyarma, kınama ve aylıktan kesmeye disiplin kuruluna itiraz edilir.
+4|70|İtiraz süresi|657 sayılı Kanun’a göre disiplin cezalarına itiraz süresi kararın tebliğinden itibaren kaç gündür?|7|10|15|30|Madde 135’e göre itiraz süresi yedi gündür.
+4|71|Uzaklaştırma niteliği|657 sayılı Kanun’a göre görevden uzaklaştırmanın hukuki niteliği nedir?|İhtiyati bir tedbir|Bir disiplin cezası|Bir idari para cezası|Bir yargı kararı|Madde 137’ye göre görevden uzaklaştırma ihtiyati bir tedbirdir.
+4|71|Uzaklaştırma yetkisi|Aşağıdakilerden hangisi 657 sayılı Kanun’a göre görevden uzaklaştırmaya yetkili değildir?|Okul müdürü|Atamaya yetkili amir|Bakanlık müfettişi|İlçede kaymakam|Madde 138’e göre yetkililer atamaya yetkili amirler, bakanlık ve genel müdürlük müfettişleri, valiler ve kaymakamlardır.
+4|73|Uzaklaştırma süresi|Disiplin kovuşturması gereği görevden uzaklaştırma en çok ne kadar sürebilir?|3 ay|1 ay|6 ay|1 yıl|Madde 145’e göre disiplin kovuşturması icabından olduğunda en çok 3 ay devam edebilir.
+`;
