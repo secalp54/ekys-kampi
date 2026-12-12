@@ -13,6 +13,8 @@ import * as u09 from './u09.js';
 import * as u10 from './u10.js';
 import * as u11 from './u11.js';
 
+import practices from './practices.js';
+
 const all = [u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11];
 
 const units = all.map(m => ({ ...m.unit, cards: [...m.unit.cards].sort((a, b) => a.p - b.p) }));
@@ -37,7 +39,7 @@ export default {
   exam: '',
   pdfRemote: true,
   pdf: (unit, page) => `${BASE}${FILES[unit][0]}.pdf#page=${page + FILES[unit][1]}`,
-  units,
+  practices, units,
   glossary: {
     'mülga': 'Yürürlükten kaldırılmış.',
     'mecburi': 'Zorunlu.',

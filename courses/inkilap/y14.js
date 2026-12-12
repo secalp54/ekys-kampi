@@ -84,4 +84,5 @@ export const rows = `
 14|24|TDK|Türkçeyi yabancı kelimelerden arındırmak ve geliştirmek amacıyla 1932’de kurulan kurum hangisidir?|Türk Dili Tetkik Cemiyeti|Türk Tarihi Tetkik Cemiyeti|Halkevleri|Darülfünun|Bugünkü Türk Dil Kurumu 1932’de bu adla kuruldu.
 14|24|Üniversite|1933 Üniversite Reformu ile kapatılan kurumun yerine hangisi kurulmuştur?|İstanbul Üniversitesi|Ankara Üniversitesi|Ankara Hukuk Mektebi|Gazi Eğitim Enstitüsü|Darülfünun kapatıldı, yerine İstanbul Üniversitesi kuruldu.
 14|24|Halkevleri|Halkevleri hangi yıl açılmıştır?|1932|1928|1924|1937|Halkevleri 1932’de açıldı.
+14|24|Müzik eğitimi|Cumhuriyetin ilk yıllarında ortaokul ve liselere müzik öğretmeni yetiştirmek için Ankara’da hangi okul açılmıştır?|Musiki Muallim Mektebi|Millet Mektepleri|Mülkiye Mektebi|Hukuk Mektebi|Musiki Muallim Mektebi 1924 yılında müzik öğretmenleri yetiştirmek üzere açıldı.
 `;

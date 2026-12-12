@@ -8,6 +8,27 @@ export const unit = {
   color: '#A0522D',
   e: '🚢',
   cards: [
+    {
+      "id": "ek-birlik",
+      "source": "https://img.eba.gov.tr/288/2ba/c51/7f4/aaf/2f4/23c/bd6/9c3/477/081/cb1/6c8/cae/004/2882bac517f4aaf2f423cbd69c3477081cb16c8cae004.pdf?name=GENELGE+VE+KONGRELER+TABLO+HAL%C4%B0NDE.pdf#page=4",
+      "e": "🔎",
+      "t": "Yerel direnişten ortak örgüte",
+      "p": 4,
+      "s": [
+        "İşgaller karşısında farklı bölgelerde millî cemiyetler kuruldu.",
+        "Cemiyet, ortak amaçla kurulan dernektir.",
+        "Sivas Kongresi bu cemiyetleri birleştirdi.",
+        "Ortak ad Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti oldu."
+      ],
+      "q": "Birleşmenin örgütlenmeye etkisi neydi?",
+      "a": "Bölgesel direnişler ortak bir çatı kazandı.",
+      "h": "Önce yerel dernekler, sonra ortak örgüt.",
+      "x": [
+        "✅ Sivas’ta millî cemiyetler **birleşti**.",
+        "❌ Sivas’ta millî cemiyetler **dağıtıldı**."
+      ],
+      "practice": "Bir tarihçi yerel direnişin ülke çapında örgütlenmesine kanıt arıyor. Hangi gelişme doğrudan kanıt olur?"
+    },
     { id: '7-nutuk', e: '📖', t: 'Nutuk’un ilk cümlesi', p: 2,
       s: ['Mustafa Kemal Samsun’a çıktığı günü **doğum günü** olarak kabul etti.',
           'Bu gün aynı zamanda **Nutuk**’un ilk cümlesidir.',
@@ -241,4 +262,5 @@ export const rows = `
 5|13|Sivas|Sivas Kongresi’nde bütün milli cemiyetler hangi ad altında birleştirildi?|Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti|Doğu Anadolu Müdafaa-i Hukuk Cemiyeti|Milli Kongre|Kuva-yı Milliye|Tek çatı: Anadolu ve Rumeli Müdafaa-i Hukuk.
 5|13|Sivas|Sivas Kongresi’nde manda ve himaye konusunda hangi karar alındı?|Yeniden gündeme alınmamak üzere reddedildi|Amerikan mandası kabul edildi|İngiliz himayesi kabul edildi|Konu Paris’e bırakıldı|Manda ve himaye kesin olarak reddedildi.
 5|13|Sivas|Erzurum ve Sivas Kongrelerinin ortak kararı hangisidir?|Bağımsızlığa dokunmayan dış yardımın kabul edilebileceği|Ordunun terhisi|Padişahın görevden alınması|Mondros’un kabulü|İki kongre de müdahaleci olmayan dış yardıma açıktı.
+5|4|Yerel direnişten ortak örgüte|Bir tarihçi yerel direnişin ülke çapında örgütlenmesine kanıt arıyor. Hangi gelişme doğrudan kanıt olur?|Millî cemiyetlerin tek ad altında toplanması|Mondros Ateşkesi’nin imzalanması|İzmir’in işgali|Osmanlı ordusunun terhisi|İşgal direnişin nedenidir. Sivas’ta ortak bir örgüt kurulması ise örgütlenmenin sonucudur.
 `;

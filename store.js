@@ -27,7 +27,7 @@ function load() {
 // Bir dersi etkin yap. Sınav tarihi derse özeldir, ayarlar ekranında state.settings.examDate olarak görünür.
 // Soru kimliği, sıra numarasından değil ünite + soru metninden üretilir.
 // Böylece araya yeni soru eklemek öğrencinin kayıtlı cevaplarını kaydırmaz.
-function qId(r) {
+export function qId(r) {
   let h = 2166136261;
   for (const ch of `${r[0]}|${r[3]}`) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
   return `q${r[0]}-${(h >>> 0).toString(36)}`;
@@ -51,9 +51,10 @@ export function useCourse(id) {
   const d = (state.data[c.id] ||= emptyCourse());
   for (const k of ['cards', 'qs', 'days', 'finals']) state[k] = d[k];
   state.settings.examDate = d.examDate || c.exam || '';
+  const sources = new Map(D.allCards.filter(k => k.source).map(k => [k.practice, k.source]));
   questions = c.rows.map(r => ({
     id: qId(r), unit: Number(r[0]), page: Number(r[1]), topic: r[2],
-    q: r[3], correct: r[4], wrong: [r[5], r[6], r[7]], expl: r[8],
+    q: r[3], source: sources.get(r[3]), correct: r[4], wrong: [r[5], r[6], r[7]], expl: r[8],
   }));
   migrateIndexIds(c.rows);
   save();

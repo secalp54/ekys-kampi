@@ -7,6 +7,86 @@ export const unit = {
   color: '#A23B5B',
   e: '📏',
   cards: [
+    {
+      "id": "ek-grid",
+      "source": "https://tymm.meb.gov.tr/upload/kilavuz/modul-5.pdf#page=31",
+      "e": "🔎",
+      "t": "Kutulardan kavram seçmek",
+      "p": 31,
+      "s": [
+        "Yapılandırılmış grid, numaralı kutulardan oluşan bir tablodur.",
+        "Her kutuda bir bilgi veya görsel bulunabilir.",
+        "Öğrenci soruya uyan kutuları seçer.",
+        "Seçimleri kavramlar arasında nasıl bağ kurduğunu gösterir."
+      ],
+      "q": "Bir soruda birden çok kutu seçilebilir mi?",
+      "a": "Evet. Soruyla ilgili tüm kutular seçilebilir.",
+      "h": "Numaralı kutular arasındaki ilişkiye bak.",
+      "x": [
+        "✅ Bir soru için **birkaç kutu** seçilebilir.",
+        "❌ Her soruda **tek kutu** seçmek zorunludur."
+      ],
+      "practice": "Dokuz hücrede farklı canlıların resimleri var. Öğrenci önce memeli olanların, sonra suda yaşayanların numaralarını yazıyor. Hangi araç kullanılmıştır?"
+    },
+    {
+      "id": "ek-destek",
+      "e": "🔎",
+      "t": "Aynı hedefe adım adım ulaşmak",
+      "p": 53,
+      "s": [
+        "Bazı öğrenciler için görev karmaşık gelebilir.",
+        "Öğretmen görevi küçük adımlara ayırır.",
+        "Bu yardım **desteklemedir**.",
+        "Zenginleştirme ise konuyu derinleştirir."
+      ],
+      "q": "Öğrenci zorlandığında görevi basamaklara ayırmanın amacı nedir?",
+      "a": "Öğrenme hedefine ulaşmayı kolaylaştırmak.",
+      "h": "Yardım mı, derinleşme mi?",
+      "x": [
+        "✅ Öğretmen hedefe giden yolu **kolaylaştırdı**.",
+        "❌ Öğretmen öğrenme hedefini **kaldırdı**."
+      ],
+      "practice": "Bir öğrenci metnin ana fikrini bulmakta zorlanıyor. Öğretmen her paragraf için ipucu kartı veriyor. Bu hangi uygulamadır?"
+    },
+    {
+      "id": "ek-kopru",
+      "e": "🔎",
+      "t": "Eski bilgiyle yeni kavramı bağlamak",
+      "p": 47,
+      "s": [
+        "Öğretmen önce tanıdık bir deneyimi hatırlatır.",
+        "Sonra bu deneyimle yeni bilgiyi açıklar.",
+        "İki bilgi arasında bağ kurmaya **köprü kurma** denir."
+      ],
+      "q": "Ön değerlendirmeden sonra köprü nasıl kurulur?",
+      "a": "Ön bilgiyi yeni kavramı açıklamak için kullanarak.",
+      "h": "Bağlanan iki bilgiyi bul.",
+      "x": [
+        "✅ Yarım elmayı **bir bölü ikiyle ilişkilendirdi**.",
+        "❌ Yalnızca yarım elmayı **tanıyıp tanımadıklarını sordu**."
+      ],
+      "practice": "Öğretmen öğrencilerin salıncak deneyiminden yararlanıp sarkacın hareketini açıklıyor. Hangi uygulamayı yapıyor?"
+    },
+    {
+      "id": "ek-on",
+      "e": "🔎",
+      "t": "Derse başlarken neyi biliyorlar?",
+      "p": 47,
+      "s": [
+        "Temel kabul, öğrencide var olduğu varsayılan bilgidir.",
+        "Öğretmen önce kısa bir görev verir.",
+        "Yanıtlardan öğrencinin ne bildiğini anlar.",
+        "Bu yoklama **ön değerlendirmedir**."
+      ],
+      "q": "Varsayılan bilgiyi dersten önce nasıl kontrol edersin?",
+      "a": "Ön değerlendirme yaparım.",
+      "h": "Varsayım ile gözlemi ayır.",
+      "x": [
+        "✅ Öğretmen ön bilgiyi **yokladı**.",
+        "❌ Öğretmen ön bilgiyi **varsaydı** ve buna ölçme dedi."
+      ],
+      "practice": "Kesirlere geçmeden önce öğretmen sınıfa eş parçalar çizdiriyor. Çizimlere bakıp başlangıç düzeyini belirliyor. Hangi süreç işliyor?"
+    },
     { id: 't6-gelistirici', e: '🌱', t: 'Geliştirici değerlendirme', p: 43,
       s: ['Programlar yalnızca sonuca bakmaz.',
           'Öğrencinin süreç içindeki gelişimini izler.',
@@ -105,4 +185,8 @@ export const rows = `
 6|47|Köprü kurma|Öğretmenin benzerlik ve metaforlardan yararlanarak yeni kavramı eski öğrenmelerle ilişkilendirmesi hangi sürecin parçasıdır?|Köprü kurma|Temel kabuller|Ön değerlendirme|Farklılaştırma|Köprü kurmada öğretmenler benzerlik ve metaforlardan yararlanır.
 6|48|Öğretmen rolü|Ortak metne göre öğretmen, öğrenme sürecini öğrenci merkezli biçimde tasarlayan ... olarak görülür. Boşluğa ne gelmelidir?|Tasarım uzmanı|Bilgi aktarıcı|Sınav uygulayıcısı|Denetçi|Metin öğretmenleri tasarım uzmanları olarak tanımlar.
 6|49|Öğrenme ortamları|Ortak metne göre öğrenme ortamları hangi iki ana başlıkta toplanır?|Fiziksel ve sanal|Örgün ve yaygın|Resmî ve özel|Kapalı ve açık|Öğrenme ortamları fiziksel ortamlar ve sanal ortamlar olmak üzere iki ana başlıkta toplanır.
+6|47|Derse başlarken neyi biliyorlar?|Kesirlere geçmeden önce öğretmen sınıfa eş parçalar çizdiriyor. Çizimlere bakıp başlangıç düzeyini belirliyor. Hangi süreç işliyor?|Ön değerlendirme|Köprü kurma|Zenginleştirme|Öğretmen yansıtması|Çizimler öğrencilerin derse ne kadar hazır olduğunu gösterir. Yeni kavramla bağlantı henüz kurulmadı.
+6|47|Eski bilgiyle yeni kavramı bağlamak|Öğretmen öğrencilerin salıncak deneyiminden yararlanıp sarkacın hareketini açıklıyor. Hangi uygulamayı yapıyor?|Köprü kurma|Ön değerlendirme|Akran değerlendirmesi|Okul temelli planlama|Bilinen salıncak hareketi yeni öğrenilen sarkaç hareketini anlamlandırıyor.
+6|53|Aynı hedefe adım adım ulaşmak|Bir öğrenci metnin ana fikrini bulmakta zorlanıyor. Öğretmen her paragraf için ipucu kartı veriyor. Bu hangi uygulamadır?|Destekleme|Zenginleştirme|Öz değerlendirme|Akran değerlendirmesi|İpucu kartları aynı hedef için ek yardım sağlar. Konunun kapsamı genişlemez.
+6|31|Kutulardan kavram seçmek|Dokuz hücrede farklı canlıların resimleri var. Öğrenci önce memeli olanların, sonra suda yaşayanların numaralarını yazıyor. Hangi araç kullanılmıştır?|Yapılandırılmış grid|Kontrol listesi|Dereceli puanlama anahtarı|Tanılayıcı dallanmış ağaç|Aynı kutular farklı ölçütlere göre yeniden seçilebilir. Dallanmış ağaçta ise yanıt bir sonraki yolu belirler.
 `;

@@ -9,6 +9,8 @@ import * as u05 from './u05.js';
 import * as u06 from './u06.js';
 import * as u07 from './u07.js';
 
+import practices from './practices.js';
+
 const all = [u01, u02, u03, u04, u05, u06, u07];
 
 const units = all.map(m => ({ ...m.unit, cards: [...m.unit.cards].sort((a, b) => a.p - b.p) }));
@@ -25,7 +27,7 @@ export default {
   // Resmî metin MEB'in kendi sitesinden açılır (yerel kopya: ekys/kaynaklar/tymm/01-tymm-ortak-metin.pdf).
   pdfRemote: true,
   pdf: (unit, page) => `https://tymm.meb.gov.tr/upload/brosur/ortak_metin.pdf#page=${page}`,
-  units,
+  practices, units,
   glossary: {
     'aklıselim': 'Sağlıklı ve doğru düşünen akıl.',
     'kalbiselim': 'Temiz, iyi niyetli kalp.',

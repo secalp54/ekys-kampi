@@ -8,6 +8,27 @@ export const unit = {
   color: '#B22234',
   e: '🏛️',
   cards: [
+    {
+      "id": "ek-akif",
+      "source": "https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/d482592b-37c7-48b4-b6e5-25f404d401ea.pdf#page=189",
+      "e": "🔎",
+      "t": "Kastamonu’dan okura ulaşan söz",
+      "p": 189,
+      "s": [
+        "Mehmet Âkif Kastamonu’da halka seslendi.",
+        "Nasrullah Camisi’ndeki vaazında Millî Mücadele’yi destekledi.",
+        "Vaaz, yani halka yapılan dinî konuşma, **Sebilürreşad** dergisinde yayımlandı.",
+        "Böylece konuşma cami dışındaki okurlara da ulaştı."
+      ],
+      "q": "Mehmet Âkif’in konuşmasını okura taşıyan dergi hangisidir?",
+      "a": "Sebilürreşad.",
+      "h": "Konuşmacı, cami ve dergiyi birlikte hatırla.",
+      "x": [
+        "✅ Konuşma **Sebilürreşad** dergisinde yayımlandı.",
+        "❌ Konuşma **Nutuk** adlı eserin bir bölümüdür."
+      ],
+      "practice": "Bir sergide Nasrullah Camisi’ndeki konuşmanın basılı metni yer alıyor. Hangi eşleştirme bu belgeyi doğru tanıtır?"
+    },
     { id: '9-yol', e: '🛤️', t: 'Meclise giden yol: 17 Mart genelgesi', p: 2,
       s: ['İtilaf devletleri **16 Mart 1920**’deki işgali **geçici** diye duyurdu.',
           'Ama Meclis-i Mebusan **basıldı**. İki milletvekili tutuklandı.',
@@ -305,4 +326,5 @@ export const rows = `
 7|22|Basın|Anadolu Ajansı hangi tarihte kuruldu?|6 Nisan 1920|23 Nisan 1920|7 Haziran 1920|7 Ekim 1920|Anadolu Ajansı 6 Nisan 1920’de kuruldu.
 7|22|Basın|Ceride-i Resmiye ilk kez hangi tarihte yayınlandı?|7 Şubat 1921|7 Ekim 1920|6 Nisan 1920|7 Haziran 1920|Kuruluşu 7 Ekim 1920, ilk yayını 7 Şubat 1921’dir.
 7|22|Basın|Matbuat ve İstihbarat Müdüriyet-i Umumiyesi hangi tarihte kuruldu?|7 Haziran 1920|6 Nisan 1920|7 Şubat 1921|23 Nisan 1920|7 Haziran 1920’de kuruldu.
+7|189|Kastamonu’dan okura ulaşan söz|Bir sergide Nasrullah Camisi’ndeki konuşmanın basılı metni yer alıyor. Hangi eşleştirme bu belgeyi doğru tanıtır?|Mehmet Âkif ve Sebilürreşad|Mustafa Kemal ve Nutuk|Halide Edip ve Ateşten Gömlek|Yakup Kadri ve Yaban|Kastamonu’daki konuşma Mehmet Âkif’e aittir. Sebilürreşad konuşmayı yazılı olarak da yaymıştır.
 `;

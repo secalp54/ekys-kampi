@@ -9,13 +9,13 @@ export const unit = {
   e: '⚔️',
   cards: [
     { id: '10-guney', e: '🧭', t: 'Güneyde işgaller başlıyor', p: 4,
-      s: ['İngilizler Mondros’un **7. maddesini** bahane etti.',
+      s: ['İngilizler işgal için güvenlik tehdidini gerekçe gösterdi.',
           'Ateşkesin imzasından **72 saat** geçmeden **Musul**’u işgal ettiler.',
           '**9 Kasım 1918**’de İngilizler **İskenderun**’u işgal etti.',
           '**11 Aralık 1918**’de Fransızlar **Dörtyol**’a çıktı.',
           'Fransızlar 17 Aralık’ta Mersin’i, **21 Aralık**’ta Adana’yı aldı. **27 Aralık 1918**’de Pozantı’ya girdiler.'],
-      q: 'İngilizler Musul’u hangi maddeyi bahane ederek işgal etti?', a: 'Mondros’un 7. maddesi',
-      h: 'Mondros 7. madde: “Güvenlik tehlikede” bahanesi. Musul 72 saatte gitti.' },
+      q: 'İngilizler Musul’u işgal ederken hangi gerekçeyi kullandı?', a: 'Güvenlik tehdidi',
+      h: 'Musul işgalini güvenlik gerekçesiyle hatırla.' },
     { id: '10-suriye', e: '🤝', t: 'Suriye Anlaşması', p: 4,
       s: ['İngilizler ve Fransızlar bölgeyi paylaştı.',
           'Bunun için **15 Eylül 1919**’da **Suriye Anlaşması** yapıldı.',
@@ -97,11 +97,11 @@ export const unit = {
           '**1917**’de Rusya’da **Bolşevik Devrimi** oldu.',
           'Bu yüzden Rusya **3 Mart 1918**’de **Brest-Litovsk** Antlaşmasını imzaladı ve savaştan çekildi.',
           'Ruslar **Elviye-i Selase**’yi boşalttı. Bu üç yer halkoylamasıyla Osmanlı’ya katıldı.',
-          'Sonra Mondros’un **11. maddesi** bahane edildi. İngilizlerin desteklediği **Ermeniler** bölgeyi işgal etmeye başladı.',
+          'İngilizlerin desteklediği **Ermeniler** bölgeyi işgal etmeye başladı.',
           '**Mayıs 1919**’da **Kazım Karabekir** 15. Kolordu Komutanı oldu.'],
       x: ['Elviye-i Selase = **üç sancak**. Bunlar **Kars, Ardahan ve Batum**’dur.'],
       q: 'Elviye-i Selase hangi üç yerdir?', a: 'Kars, Ardahan ve Batum',
-      h: 'Brest-Litovsk = Ruslar çekildi, üç sancak döndü. Mondros 11. madde = Doğu’nun işgali.' },
+      h: 'Brest-Litovsk = Ruslar çekildi, üç sancak döndü.' },
     { id: '10-harbord', e: '🇺🇸', t: 'Harbord Raporu', p: 10,
       s: ['ABD olayları yerinde görmek istedi. **General Harbord** başkanlığında **46 kişilik** bir heyet gönderdi.',
           'Heyetin raporu şöyle diyordu:',
@@ -216,7 +216,7 @@ export const unit = {
 };
 
 export const rows = `
-8|4|Güney|İngilizler Musul’u hangi maddeye dayanarak işgal etti?|Mondros’un 7. maddesi|Mondros’un 24. maddesi|Sevr’in 1. maddesi|Misak-ı Milli|7. madde: stratejik bir noktanın işgali.
+8|4|Güney|Musul’un işgali Mondros’un hangi yönünü gösterir?|Güvenlik gerekçesinin işgale zemin hazırlamasını|İşgallerin tamamen durmasını|Sınırların kesinleşmesini|Kapitülasyonların kaldırılmasını|İngilizler stratejik noktaların işgaline izin veren hükme dayandı.
 8|4|Güney|İngilizler Musul’u Mondros’tan ne kadar süre sonra işgal etti?|72 saat geçmeden|Bir yıl sonra|Bir ay sonra|Altı ay sonra|İmzadan 72 saat geçmeden işgal edildi.
 8|4|Güney|İngilizler İskenderun’u hangi tarihte işgal etti?|9 Kasım 1918|11 Aralık 1918|21 Aralık 1918|15 Mayıs 1919|İskenderun 9 Kasım’da işgal edildi.
 8|4|Güney|Fransızların Dörtyol’a asker çıkardığı tarih hangisidir?|11 Aralık 1918|9 Kasım 1918|17 Aralık 1918|27 Aralık 1918|Fransızlar 11 Aralık 1918’de Dörtyol’a çıktı.
@@ -268,7 +268,6 @@ export const rows = `
 8|9|Doğu|Ruslar 1877-78 savaşında Doğu Anadolu’da nereye kadar ilerlemişti?|Erzurum|Sivas|Trabzon|Van|Ruslar Erzurum’a kadar olan yerleri işgal etmişti.
 8|9|Doğu|Rusya’yı I. Dünya Savaşı’ndan çeken antlaşma hangisidir?|Brest-Litovsk|Gümrü|Moskova|Kars|3 Mart 1918 Brest-Litovsk ile Rusya savaştan çekildi.
 8|10|Doğu|Elviye-i Selase hangi yerlerdir?|Kars, Ardahan, Batum|Erzurum, Van, Bitlis|Musul, Kerkük, Süleymaniye|Artvin, Rize, Trabzon|Elviye-i Selase üç sancak demektir.
-8|10|Doğu|Doğu Anadolu Mondros’un hangi maddesi bahane edilerek işgal edilmeye başlandı?|11. madde|7. madde|24. madde|5. madde|11. madde bahane edildi.
 8|10|Doğu|Güneybatı Kafkas Geçici Milli Hükümeti’nin kurulmasını destekleyen komutan kimdir?|Yakup Şevki Paşa|Kazım Karabekir|Ali Fuat Paşa|Cafer Tayyar|Yakup Şevki Paşa destekledi.
 8|10|Doğu|Kazım Karabekir 15. Kolordu Komutanlığına ne zaman atandı?|Mayıs 1919|Ocak 1918|Eylül 1920|Mart 1921|Mayıs 1919’da atandı.
 8|10|Doğu|Doğu Anadolu’ya gönderilen Amerikan heyetinin başkanı kimdir?|General Harbord|General Milne|Lord Curzon|Wilson|46 kişilik heyetin başkanı General Harbord’dur.

@@ -99,4 +99,5 @@ export const rows = `
 17|25|Sadabat|Aşağıdakilerden hangisi Sadabat Paktı’nın üyelerinden biri değildir?|Suriye|İran|Irak|Afganistan|Sadabat Paktı üyeleri Türkiye, İran, Irak ve Afganistan’dır.
 17|25|Hatay|Hatay’ın anavatana katılması ile ilgili hangisi doğrudur?|Atatürk’ün ölümünden sonra, 1939’da gerçekleşmiştir|Lozan Antlaşması ile gerçekleşmiştir|1926’da Ankara Antlaşması ile gerçekleşmiştir|Montrö Sözleşmesi ile gerçekleşmiştir|Hatay 29 Haziran 1939’da Türkiye’ye katıldı. Atatürk 1938’de vefat etmişti.
 17|25|İnönü|Atatürk’ün ölümünden sonra cumhurbaşkanı seçilen kişi kimdir?|İsmet İnönü|Celal Bayar|Fevzi Çakmak|Fethi Okyar|İsmet İnönü 11 Kasım 1938’de cumhurbaşkanı seçildi.
+17|25|Yabancı okullar|Yabancı okulların Türk makamlarınca denetlenmesi hangi anlayışa örnektir?|Eğitimde egemenlik|Gümrük birliği|Nüfus mübadelesi|Kolektif savunma|Ülkedeki okulların denetim yetkisinin Türk makamlarında olması eğitim alanında egemenliği gösterir.
 `;

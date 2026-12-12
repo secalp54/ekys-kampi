@@ -20,6 +20,8 @@ import * as y15 from './y15.js';
 import * as y16 from './y16.js';
 import * as y17 from './y17.js';
 
+import practices from './practices.js';
+
 const all = [y01, y02, y03, y04, y05, y06, y07, y08, y09, y10, y11, y12, y13, y14, y15, y16, y17];
 
 const units = all.map(m => ({ ...m.unit, cards: [...m.unit.cards].sort((a, b) => a.p - b.p) }));
@@ -41,7 +43,7 @@ export default {
   exam: '',
   pdfRemote: true,
   pdf: (unit, page) => `${PROGRAM}#page=${ATI_PAGE[unit] ?? page}`,
-  units,
+  practices, units,
   glossary,
   rows, // yeni soruları hep SONA ekle
 };

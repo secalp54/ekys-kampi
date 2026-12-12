@@ -7,6 +7,26 @@ export const unit = {
   color: '#C2683B',
   e: '🧲',
   cards: [
+    {
+      "id": "ek-zaman",
+      "e": "🔎",
+      "t": "Olayların zamanını düşünmek",
+      "p": 29,
+      "s": [
+        "Kronoloji, olayları zamana göre sıralamaktır.",
+        "Önce olayların tarihlerini belirle.",
+        "Sonra hangi olayın önce geldiğini bul.",
+        "Bu beceri sosyal bilimler alanına girer."
+      ],
+      "q": "Bir olay dizisini zaman şeridine yerleştirmek hangi beceridir?",
+      "a": "Zamanı algılama ve kronolojik düşünme.",
+      "h": "Tarihleri bul ve sırala.",
+      "x": [
+        "✅ Olayları **yıllarına** göre sıralar.",
+        "❌ Olayları **adlarına** göre sıralar."
+      ],
+      "practice": "Bir öğrenci aynı şehrin farklı yıllara ait fotoğraflarını en eskiden en yeniye diziyor. Hangi beceri öne çıkar?"
+    },
     { id: 't4-egilim', e: '🧲', t: 'Eğilim nedir?', p: 22,
       s: ['**Eğilim**, bir becerinin eyleme geçmesini sağlayan zihinsel örüntüdür.',
           'Yani beceriyi kullanma isteği ve alışkanlığıdır.',
@@ -87,4 +107,5 @@ export const rows = `
 4|22|Fiziksel beceri|"Kol, bacak, gövde ve kas gruplarının doğru ve tutarlı hareketleri" hangi beceri türünü tanımlar?|Fiziksel beceriler|Alan becerileri|Temel beceriler|Sosyal-duygusal beceriler|Bu tanım fiziksel becerilere aittir.
 4|26|Alan becerileri|Aşağıdakilerden hangisi alan becerisi tanımlanan on alandan biri değildir?|Rehberlik|Tasarım|Bilişim teknolojileri ve yazılım|Din eğitimi ve öğretimi|On alan: Türkçe, matematik, fen bilimleri, sosyal bilimler, sanat, beden eğitimi-oyun ve spor, bilişim teknolojileri ve yazılım, tasarım, din eğitimi ve öğretimi, yabancı dil.
 4|34|İçerik çerçevesi|İlgili derse ait bilgi kümelerini temsil eden bileşen hangisidir?|İçerik çerçevesi|Öğrenme kanıtları|Temel kabuller|Programlar arası bileşenler|İçerik çerçevesi, derse ait bilgi kümelerini temsil eder.
+4|29|Olayların zamanını düşünmek|Bir öğrenci aynı şehrin farklı yıllara ait fotoğraflarını en eskiden en yeniye diziyor. Hangi beceri öne çıkar?|Kronolojik düşünme|Tarihsel empati|Sosyal katılım|Felsefi sorgulama|Öğrenci geçmişteki bir insanın bakış açısını araştırmıyor. Fotoğrafların zaman sırasını kuruyor.
 `;

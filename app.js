@@ -11,9 +11,9 @@ const pdfLink = (unit, page) => S.course.pdf(unit, page);
 // EKYS'de kaynaklar resmî sitelerdeki PDF'lerdir (mevzuat.gov.tr, tymm.meb.gov.tr, mufredat.meb.gov.tr).
 // Ders "pdfRemote: true" diyorsa kontrol yapılmaz. Bir ünitenin resmî PDF'i yoksa pdf() null döner ve düğme çıkmaz.
 let pdfOk = false;
-const pdfA = (unit, page, label, cls = 'btn ghost') => {
-  const href = pdfOk && pdfLink(unit, page);
-  return href ? h('a', { class: cls, href, target: '_blank', rel: 'noopener' }, label) : null;
+const pdfA = (unit, page, label, source) => {
+  const href = source || (pdfOk && pdfLink(unit, page));
+  return href ? h('a', { class: 'btn ghost', href, target: '_blank', rel: 'noopener' }, label) : null;
 };
 async function checkPdf() {
   if (S.course.pdfRemote) { pdfOk = true; return; }
@@ -218,7 +218,7 @@ function storyView(card, { onNext, nextLabel = 'Anladım →' } = {}) {
     glossBox(card.t, ...card.s, card.h),
     h('div', { class: 'row' },
       listenBtn([card.t, ...card.s, ...(card.x || []).map(x => `Örnek: ${x.replace(/^[✅❌]\s*/, '')}`), card.h ? `Hafıza ipucu: ${card.h}` : ''].filter(Boolean), () => [null, ...lines]),
-      pdfA(card.unit, card.p, `📄 Kaynak s. ${card.p}`),
+      pdfA(card.unit, card.p, `📄 Kaynak s. ${card.p}`, card.source),
       onNext && btn(nextLabel, onNext, 'primary grow', { 'data-primary': '' })));
 }
 
@@ -287,7 +287,7 @@ const mcq = (q, label = 'Soru', { feedback = true } = {}) => ({
         h('p', { class: 'expl' }, q.expl),
         glossBox(q.q, q.correct, q.expl),
         h('div', { class: 'row' },
-          pdfA(q.unit, q.page, `📄 Ünite ${q.unit}, s. ${q.page}`),
+          pdfA(q.unit, q.page, `📄 Ünite ${q.unit}, s. ${q.page}`, q.source),
           btn('Devam →', () => next({ ok, q, picked: o }), 'primary grow', { 'data-primary': '' })));
       if (ok) el.classList.add('pop');
       after.querySelector('[data-primary]').focus();
@@ -303,10 +303,13 @@ const mcq = (q, label = 'Soru', { feedback = true } = {}) => ({
 // Dil bilgisi gibi derslerde her ünitenin tarihi yoktur; sıralama oyunu en az 4 tarih ister.
 const hasTimeline = u => (u.timeline || []).length >= 4;
 
-const match = (pairs, label = 'Eşleştir') => ({
+const match = (unit, label = 'Eşleştir') => ({
   label: `🧩 ${label}`,
   render(stage, next) {
-    const set = shuffle(pairs).slice(0, 4);
+    // Hazır eşleri olmayan ünitelerde aynı cevabı iki kez göstermeden kartları kullan.
+    const pairs = unit.pairs ?? unit.cards.map(c => [c.q, c.a]);
+    const unique = new Map(shuffle(pairs).map(pair => [plain(pair[1]).trim().toLocaleLowerCase('tr'), pair]));
+    const set = [...unique.values()].slice(0, 4);
     const left = shuffle(set.map((p, k) => ({ k, t: p[0] })));
     const right = shuffle(set.map((p, k) => ({ k, t: p[1] })));
     let pick = null, matched = 0, misses = 0;
@@ -432,7 +435,7 @@ function buildMission() {
   S.pickQuestions(seenUnits, 4, new Set(wrongs.map(q => q.id)), q => q.page <= reach[q.unit])
     .forEach(q => steps.push(mcq(q, 'Soru')));
   const gameUnit = unitOf(quizUnit);
-  steps.push(new Date().getDate() % 2 || !hasTimeline(gameUnit) ? match(gameUnit.pairs, 'Oyun: eşleştir') : order(gameUnit.timeline, 'Oyun: sırala'));
+  steps.push(new Date().getDate() % 2 || !hasTimeline(gameUnit) ? match(gameUnit, 'Oyun: eşleştir') : order(gameUnit.timeline, 'Oyun: sırala'));
   return { steps, un, fresh, gameUnit };
 }
 
@@ -557,7 +560,7 @@ function unitPage(n) {
   const modes = [
     ['📖', 'Öğren', 'Kartları sırayla oku', () => runFlow({ title: u.title, color: u.color, steps: u.cards.map(c => story(c, `Kart`)), onFinish: () => unitPage(n) })],
     ['🔁', 'Kart çevir', 'Hafızanı yokla', () => runFlow({ title: u.title, color: u.color, steps: shuffle(u.cards).slice(0, 10).map(c => flip(c, 'Hatırla')), onFinish: () => unitPage(n) })],
-    ['🧩', 'Eşleştir', 'Kavram ve eşi', () => runFlow({ title: u.title, color: u.color, steps: [match(u.pairs), match(u.pairs)], onFinish: () => unitPage(n) })],
+    ['🧩', 'Eşleştir', 'Kavram ve eşi', () => runFlow({ title: u.title, color: u.color, steps: [match(u), match(u)], onFinish: () => unitPage(n) })],
     hasTimeline(u) && ['⏳', 'Sırala', 'Tarihleri diz', () => runFlow({ title: u.title, color: u.color, steps: [order(u.timeline), order(u.timeline)], onFinish: () => unitPage(n) })],
     ['❓', 'Kısa test', '10 soru', () => quizFlow([n], 10, u)],
     ['🏁', 'Ünite sonu testi', `${Math.min(30, pr.qTotal)} soru · 4 şık`, () => unitExam(n)],
@@ -643,11 +646,16 @@ function cardPage(id) {
   const c = cardById[id];
   if (!c) return home();
   const u = unitOf(c.unit);
+  const practice = S.questions.find(q => q.unit === c.unit &&
+    (c.practice ? q.q === c.practice : q.id === S.course.practices[c.id]));
   const idx = u.cards.findIndex(x => x.id === id);
   const prev = u.cards[idx - 1], nxt = u.cards[idx + 1];
   page(
     h('a', { class: 'back', href: `#/unite/${c.unit}` }, `← Ünite ${c.unit}`),
     storyView({ ...c, unit: c.unit }, { onNext: () => { S.markSeen(c.id); location.hash = nxt ? `#/kart/${nxt.id}` : `#/unite/${c.unit}`; }, nextLabel: nxt ? 'Sonraki kart →' : 'Bitti ✓' }),
+    practice && btn('Kartın sorusunu çöz', () => runFlow({
+      title: c.t, color: u.color, steps: [mcq(practice)], onFinish: () => cardPage(id),
+    }), 'primary'),
     h('div', { class: 'row' }, prev && h('a', { class: 'btn ghost', href: `#/kart/${prev.id}` }, '← Önceki')));
 }
 

@@ -38,25 +38,23 @@ export const unit = {
           'Uzun mütareke, örneğin Mondros: **barış antlaşmasına kadar** sürer. Bu yüzden ön barıştır.'],
       q: 'Mondros Mütarekesi hangi gemide imzalandı?', a: 'H.M.S. Agamemnon',
       h: '30 Ekim 1918, 25 madde, Agamemnon gemisi, Limni adası. “30-25-A-L.”' },
-    { id: '5-maddeler', e: '📜', t: 'Mondros’un ağır maddeleri', p: 6,
-      s: ['**1. madde**: Çanakkale ve Karadeniz **Boğazları** işgal edilecek.',
-          '**5. madde**: Düzeni korumaya yetecek asker dışında **ordu terhis** edilecek. Terhis, askeri evine göndermek demektir.',
-          '**6. madde**: **Savaş gemileri** teslim edilecek.',
-          '**7. madde**: İtilaf devletleri kendilerini tehlikede görürse **istedikleri yeri** işgal edebilecek.',
-          'En tehlikeli maddeler **7. ve 24. maddelerdir**. Bunlar bütün ülkeyi işgale açtı.'],
-      x: ['7. madde: “**Nereyi istersem** işgal ederim” maddesi.',
-          '24. madde: “**Altı vilayette** karışıklık olursa işgal ederim” maddesi.'],
-      q: 'Mondros’un hangi maddesi müttefiklere herhangi bir stratejik noktayı işgal hakkı verdi?', a: '7. madde',
-      h: '7 = her yere anahtar. 24 = doğunun altı ili. 1 = Boğazlar. 5 = ordu dağıt.' },
-    { id: '5-maddeler2', e: '📡', t: 'Ulaşım, haberleşme ve doğu', p: 7,
-      s: ['**10. madde**: **Toros Tünelleri** işgal edilecek. Bu tüneller Orta Anadolu’yu Akdeniz’e bağlıyordu.',
-          '**15. madde**: Bütün **demiryollarına** İtilaf kontrol subayları konacak.',
-          '**12. madde**: Hükümetinkiler dışındaki **telsiz ve telgraf** hatları İtilaf kontrolüne geçecek.',
-          'Atatürk’e “Zaferi nasıl kazandınız?” diye sorulmuş. O da **“Telgraf hatlarıyla”** demiş.',
-          '24. madde: Doğudaki **altı vilayette** karışıklık çıkarsa buralar işgal edilebilecek. Amaç bir **Ermeni devleti** kurmaktı.'],
-      x: ['Altı vilayet, yani **Vilayat-ı Sitte**: Erzurum, Van, Elazığ, Sivas, Bitlis, Diyarbakır.'],
-      q: 'Mondros’un 24. maddesi hangi bölgeyle ilgilidir?', a: 'Doğudaki altı vilayet (Vilayat-ı Sitte)',
-      h: 'Altı vilayet: “EVE SıBıDı” (Erzurum, Van, Elazığ, Sivas, Bitlis, Diyarbakır).' },
+    { id: '5-maddeler', e: '📜', t: 'Mondros ve işgal riski', p: 6,
+      s: ['İtilaf Devletleri Boğazları işgal edebilecekti.',
+          'Düzeni koruyacak güç dışında ordu terhis edilecekti.',
+          'Terhis, askerlerin görevden ayrılmasıdır.',
+          'Güvenlik tehdidi gerekçesiyle stratejik noktalar işgal edilebilecekti.'],
+      x: ['✅ İşgal gerekçesi **güvenlik tehdidiydi**.', '❌ İşgal için **yeni bir savaş ilanı** gerekiyordu.'],
+      q: 'İşgal riskini ülke geneline yayan hüküm neydi?', a: 'Güvenlik tehdidi gerekçesiyle stratejik noktaların işgal edilebilmesi.',
+      h: 'Stratejik nokta, denetimi önemli olan yerdir.' },
+    { id: '5-maddeler2', e: '📡', t: 'Ulaşım ve haberleşmenin denetimi', p: 7,
+      s: ['İtilaf Devletleri Toros tünellerini işgal edecekti.',
+          'Demiryollarını da denetleyecekti.',
+          'Halk trenleri kullanmaya devam edebilecekti.',
+          'Telgraf ve telsiz haberleşmesi denetime girecekti.',
+          'Hükümet haberleşmesi bu denetimin dışındaydı.'],
+      x: ['✅ Demiryolları **denetlenecekti**.', '❌ Demiryolları halka **kapatılacaktı**.'],
+      q: 'Haberleşme denetiminin istisnası neydi?', a: 'Hükümet haberleşmesi.',
+      h: 'Tren ulaşımı, telgraf haberleşmeyi temsil eder.' },
     { id: '5-rauf', e: '😊', t: 'Rauf Bey’in iyimserliği', p: 8,
       s: ['Halk mütarekeye **sevindi**. Çünkü savaş bitmişti.',
           'Rauf Bey, Calthorpe’un kendisine verdiği **sözlere** güvendi.',
@@ -169,9 +167,10 @@ export const unit = {
     [1920.03, '12 Ocak 1920', 'Son Osmanlı Mebuslar Meclisi toplandı'],
   ],
   pairs: [
-    ['1. madde', 'Boğazların işgali'], ['5. madde', 'Ordunun terhisi'], ['6. madde', 'Savaş gemilerinin teslimi'],
-    ['7. madde', 'Herhangi bir stratejik noktanın işgali'], ['10. madde', 'Toros Tünelleri'], ['12. madde', 'Telsiz ve telgraf hatları'],
-    ['24. madde', 'Altı vilayet'], ['Rauf Bey', 'Mondros heyeti başkanı'], ['Calthorpe', 'İngiliz heyeti başkanı'],
+    ['Deniz geçişleri', 'Boğazların işgali'], ['Terhis', 'Askerlerin görevden ayrılması'],
+    ['Güvenlik tehdidi', 'Stratejik noktaların işgali'], ['Toroslar', 'Tünellerin işgali'],
+    ['Haberleşme', 'Telsiz ve telgraf hatları'], ['Demiryolları', 'Halkın kullanımına açık kalma'],
+    ['Rauf Bey', 'Mondros heyeti başkanı'], ['Calthorpe', 'İngiliz heyeti başkanı'],
     ['Cevat Paşa', 'Genelkurmay Başkanı'],
   ],
 };
@@ -192,16 +191,12 @@ export const rows = `
 3|5|İmza|Mondros’ta İtilaf devletleri adına masada olan kimdir?|Amiral Calthorpe|General Townshend|Lloyd George|Liman von Sanders|İngiliz heyetini Amiral Calthorpe yönetti.
 3|5|İmza|Mondros Mütarekesi kaç maddedir?|25|14|12|119|Mütareke 25 maddeden oluşur.
 3|5|İmza|Mondros Mütarekesi neden “ön barış” niteliğindedir?|Barış antlaşması imzalanıncaya kadar sürecek olduğu için|Birkaç saatlik ateşkes olduğu için|Osmanlı savaşı kazandığı için|Sınırları kesin çizdiği için|Barışa kadar süren mütareke ön barış sayılır.
-3|6|Maddeler|Mondros’un 1. maddesi neyle ilgilidir?|Boğazların işgali|Ordunun terhisi|Toros Tünelleri|Altı vilayet|1. madde Boğazların işgalini öngörüyordu.
-3|6|Maddeler|Mondros’un 5. maddesi neyi öngörür?|Asayiş dışındaki ordunun terhisini|Gemilerin teslimini|Telgrafların kontrolünü|Boğazların işgalini|5. madde orduyu adeta lağvediyordu.
-3|6|Maddeler|Mondros’un 6. maddesi neyle ilgilidir?|Savaş gemilerinin teslimi|Demiryolları|Altı vilayet|Toros Tünelleri|Savaş gemileri teslim edilip limanlarda tutulacaktı.
-3|6|Maddeler|Müttefiklere güvenliklerini tehdit eden durumda herhangi bir stratejik noktayı işgal hakkı veren madde hangisidir?|7. madde|1. madde|10. madde|24. madde|7. madde ülkeyi işgale açık hale getirdi.
-3|7|Maddeler|Toros Tünellerinin işgalini öngören madde hangisidir?|10. madde|7. madde|12. madde|15. madde|10. madde Toros Tünellerinin işgalini öngördü.
-3|7|Maddeler|Telsiz ve telgraf hatlarının İtilaf kontrolüne verilmesini öngören madde hangisidir?|12. madde|10. madde|15. madde|5. madde|12. madde haberleşmeyi İtilafa bıraktı.
-3|7|Maddeler|Demiryollarına İtilaf kontrol subayı konmasını öngören madde hangisidir?|15. madde|12. madde|10. madde|6. madde|15. madde bütün demiryollarını denetime açtı.
-3|7|Maddeler|Atatürk “Zaferi nasıl kazandınız?” sorusuna ne cevap vermiştir?|Telgraf hatlarıyla|Toplarla|Süvarilerle|Gemilerle|Bu cevap haberleşmenin önemini gösterir.
-3|7|Maddeler|Mondros’un 24. maddesi hangi illerle ilgilidir?|Erzurum, Van, Elazığ, Sivas, Bitlis, Diyarbakır|İstanbul, İzmir, Bursa, Edirne, Ankara, Konya|Adana, Mersin, Antep, Maraş, Urfa, Hatay|Trabzon, Samsun, Sinop, Rize, Ordu, Giresun|Altı vilayet (Vilayat-ı Sitte) doğudaki illerdir.
-3|7|Maddeler|24. maddedeki altı vilayetin hangi amaçla seçildiği düşünülür?|Kurulması amaçlanan Ermeni devletine temel olması|Yunan devletine verilmesi|Fransız sömürgesi olması|İtalya’ya bırakılması|Bu iller planlanan Ermeni devletinin toprakları olarak düşünüldü.
+3|6|Boğazlar|Mondros’un deniz geçişlerini doğrudan etkileyen hükmü hangisidir?|Boğazların işgali|Ordunun terhisi|Tünellerin işgali|Demiryollarının denetimi|Boğazlar deniz yoluyla geçişi kontrol eden noktalardır.
+3|6|Terhis|Mondros’ta ordunun terhisi için öngörülen istisna hangi ihtiyaca yöneliktir?|İç düzeni koruma|Yeni cephe açma|Toprak kazanma|Dış ticareti artırma|Asayiş için gereken güç terhis dışında tutuldu.
+3|6|İşgal|İtilaf Devletleri stratejik bir noktanın işgali için hangi gerekçeyi ileri sürebilirdi?|Güvenliklerinin tehdit edilmesini|Seçim yapılmasını|Vergi oranının artmasını|Okulların açılmasını|Tehdidin değerlendirilmesinde İtilaf Devletlerine geniş hareket alanı bırakıldı.
+3|7|Ulaşım|Mondros’ta hangi tünellerin işgali açıkça öngörülmüştür?|Toros|Zigana|Bolu|Ovit|Toros tünellerinin işgali ulaşım denetiminin bir parçasıydı.
+3|7|Haberleşme|Mondros’ta hangi haberleşme denetim dışında bırakılmıştır?|Hükümet yazışmaları|Tüccar telgrafları|Aile telgrafları|Özel şirket yazışmaları|Hükümetin haberleşmesi istisna tutuldu.
+3|7|Demiryolları|İtilaf Devletlerinin denetimine geçen demiryolları için hangi koşul öngörülmüştür?|Halkın kullanımına açık kalması|Tüm seferlerin durması|Rayların sökülmesi|Yalnız yabancıların seyahat etmesi|Denetim halkın seyahat etmesini engellemeyecekti.
 3|8|Rauf|Rauf Bey mütareke sonrası İstanbul ile ilgili ne söyledi?|İstanbul’a hiçbir düşman askeri çıkmayacağını|İstanbul’un işgal edileceğini|Başkentin Ankara’ya taşınacağını|İstanbul’un Rusya’ya verileceğini|Rauf Bey Calthorpe’un teminatlarına güvenerek bunu söyledi.
 3|8|Rauf|Mondros Mütarekesi aslında hangi antlaşmaya götüren koşulları yarattı?|Sevr|Lozan|Mudanya|Ankara|Mütareke Sevr’e giden süreci başlattı.
 3|8|Mustafa Kemal|Mondros imzalandığı gün Mustafa Kemal hangi göreve atandı?|Yıldırım Orduları Grup Komutanlığı|9. Ordu Müfettişliği|Harbiye Nazırlığı|Kafkas Ordusu Komutanlığı|Görevi Adana’da Liman von Sanders’ten devraldı.
