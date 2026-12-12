@@ -17,8 +17,31 @@ import practices from './practices.js';
 
 const all = [u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11];
 
-const units = all.map(m => ({ ...m.unit, cards: [...m.unit.cards].sort((a, b) => a.p - b.p) }));
+import d2 from './detay2.js';
+import d3 from './detay3.js';
+import d4 from './detay4.js';
+import ek from './ek657.js';
+import d5 from './detay5.js';
+import d6 from './detay6.js';
+import d7 from './detay7.js';
+const additions = { 7: d7, 6: d6, 5: d5, 2: d2, 3: d3, 4: d4 };
+const units = all.map(({ unit }) => {
+  const base = additions[unit.n];
+  const more = ek[unit.n];
+  const extra = more ? { ...more, cards: [...base.cards, ...more.cards],
+    fifthChoices: { ...base.fifthChoices, ...more.fifthChoices } } : base;
+  const cards = [...unit.cards, ...(extra?.cards ?? [])].sort((a,b) => a.p - b.p);
+  return extra ? { ...unit, cards, articleIndex: extra.articleIndex, fifthChoices: extra.fifthChoices, mixed: true } : { ...unit, cards };
+});
 const rows = all.flatMap(m => m.rows.trim().split('\n').map(r => r.split('|')));
+
+// Geçmiş d0… kayıtlarının yerini korumak için yeni blok en sonda kalır.
+rows.push(...u01.appendedRows.trim().split('\n').map(r => r.split('|')));
+
+// İlk yerel denemelerde oluşan U04 sıra kayıtlarını da koru.
+rows.push(...d2.rows, ...d3.rows.slice(0, 14), ...d4.rows, ...d3.rows.slice(14));
+rows.push(...ek[3].rows.slice(0,21), ...ek[4].rows, ...d5.rows.slice(0,11), ...ek[3].rows.slice(21), ...d5.rows.slice(11));
+rows.push(...d6.rows, ...d7.rows);
 
 // Her ünitenin resmî PDF'i mevzuat.gov.tr'de (yerel kopyalar: ekys/kaynaklar/mevzuat/).
 // Adres kalıbı: MevzuatMetin/{tür}.{tertip}.{numara}.pdf  (kanun = 1, CBK = 19).

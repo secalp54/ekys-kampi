@@ -9,12 +9,32 @@ import * as u05 from './u05.js';
 import * as u06 from './u06.js';
 import * as u07 from './u07.js';
 
+import extra from './ornekler.js';
 import practices from './practices.js';
 
 const all = [u01, u02, u03, u04, u05, u06, u07];
 
-const units = all.map(m => ({ ...m.unit, cards: [...m.unit.cards].sort((a, b) => a.p - b.p) }));
+// Ana soru dizisi sabit kalır. Ek örnekler dosya sırasıyla sona eklenir.
 const rows = all.flatMap(m => m.rows.trim().split('\n').map(r => r.split('|')));
+const units = all.map(({ unit }) => {
+  const cards = [...unit.cards];
+  const fifthChoices = {};
+  for (const { n, id, p, t, rule, tip, scenes, q, options } of extra) {
+    if (unit.n !== n) continue;
+    const [a, , , , e] = options;
+    const story = {
+      title: t, heading: 'Ortak Metin’deki ilke', rule, tip,
+      scenes: scenes.map((line,i) => [['Başlangıç','Dönüm noktası','Sonuç'][i],line]),
+      note: 'Öğretim Programları Ortak Metni · 2025', sourceLabel: 'MEB · PDF s. ' + p, sourcePage: p,
+    };
+    cards.push({id, p, e: '💡', t, s: [rule, 'Örnek · ' + scenes[2]], q, a, h: tip, practice: q, story});
+    fifthChoices[q] = e;
+  }
+  return { ...unit, cards: cards.sort((a,b) => a.p - b.p), fifthChoices, mixed: true };
+});
+for (const { n,p,t,q,options,rule,tip } of extra) {
+  rows.push([String(n),String(p),t,q,...options.slice(0,4),rule + ' ' + tip]);
+}
 
 export default {
   id: 'tymm',
