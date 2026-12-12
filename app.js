@@ -205,6 +205,26 @@ function exampleBox(card, { compact = false } = {}) {
     })));
 }
 
+function storyExample(card) {
+  const story = card.story;
+  if (!story) return null;
+  return h('details', { class: 'story-example' },
+    h('summary', {}, 'Hikâyeyle öğren'),
+    h('div', { class: 'story-scenes' },
+      h('p', { class: 'eyebrow' }, 'Kurgusal örnek'),
+      h('h3', {}, story.title),
+      h('ol', {}, story.scenes.map(([title, ...lines]) =>
+        h('li', {}, h('h4', {}, title), lines.map(line => h('p', {}, rich(line)))))),
+      h('section', { class: 'story-rule' },
+        h('h3', {}, card.story.sourcePage ? 'Hukuk kuralı' : 'Kanundaki kural'),
+        h('p', {}, story.rule),
+        h('p', {}, story.note),
+        h('p', { class: 'hook' }, h('strong', {}, 'Sınavda püf nokta'), h('br'), story.tip),
+        pdfA(card.unit, story.sourcePage ?? card.p, story.sourceLabel),
+        story.alternate && h('p', {}, h('a', { href: story.alternate, target: '_blank', rel: 'noopener' },
+          'Orman Genel Müdürlüğündeki kopyayı aç')))));
+}
+
 function storyView(card, { onNext, nextLabel = 'Anladım →' } = {}) {
   const u = unitOf(card.unit);
   const lines = card.s.map((l, k) => h('li', { style: { animationDelay: `${k * 0.35}s` } }, rich(l)));
@@ -215,6 +235,7 @@ function storyView(card, { onNext, nextLabel = 'Anladım →' } = {}) {
     h('ul', { class: 'lines' }, lines),
     exampleBox(card),
     card.h && h('p', { class: 'hook' }, h('span', { 'aria-hidden': 'true' }, '🧠 '), h('strong', {}, 'Hafıza ipucu: '), card.h),
+    storyExample(card),
     glossBox(card.t, ...card.s, card.h),
     h('div', { class: 'row' },
       listenBtn([card.t, ...card.s, ...(card.x || []).map(x => `Örnek: ${x.replace(/^[✅❌]\s*/, '')}`), card.h ? `Hafıza ipucu: ${card.h}` : ''].filter(Boolean), () => [null, ...lines]),
@@ -469,6 +490,10 @@ function startMission() {
   });
 }
 
+const isLaw = () => S.course.id === 'mevzuat';
+const unitName = u => isLaw() ? u.title : u.short;
+const unitTopic = u => isLaw() ? h('span', { class: 'unit-topic' }, u.short) : null;
+
 function home() {
   const st = S.state;
   const left = S.daysUntilExam();
@@ -481,7 +506,7 @@ function home() {
     h('div', { class: 'mission-top' },
       h('div', {},
         h('p', { class: 'eyebrow' }, done ? 'BUGÜN TAMAMLANDI ✅' : `BUGÜNKÜ GÖREV · ~${p.minutes} DAKİKA`),
-        h('h1', { tabindex: -1 }, done ? 'Harika iş çıkardın!' : (p.un ? `Ünite ${p.un}: ${unitOf(p.un).short}` : 'Tekrar zamanı'))),
+        h('h1', { tabindex: -1 }, done ? 'Harika iş çıkardın!' : (p.un ? `Ünite ${p.un}: ${unitName(unitOf(p.un))}` : 'Tekrar zamanı'))),
       h('div', { class: 'mission-emoji', 'aria-hidden': 'true' }, done ? '🌟' : (p.un ? unitOf(p.un).e : '🔁'))),
     h('ul', { class: 'mission-steps' },
       p.due ? h('li', {}, `🔁 ${p.due} kart tekrarı`) : null,
@@ -505,7 +530,7 @@ function home() {
         h('div', { class: 'ring', 'aria-hidden': 'true' }, h('span', {}, u.e)),
         h('div', {},
           h('div', { class: 'unit-n' }, `Ünite ${u.n}`),
-          h('div', { class: 'unit-t' }, u.short),
+          h('div', { class: 'unit-t' }, unitName(u)), unitTopic(u),
           h('div', { class: 'unit-p' }, `${pr.seen}/${pr.total} kart · güç %${pr.strength}`)));
     })));
 
@@ -569,7 +594,7 @@ function unitPage(n) {
     h('a', { class: 'back', href: '#/' }, '← Ana sayfa'),
     h('header', { class: 'unit-head', style: { '--unit': u.color } },
       h('div', { class: 'emoji-badge', 'aria-hidden': 'true' }, u.e),
-      h('div', {}, h('p', { class: 'eyebrow' }, `ÜNİTE ${n}`), h('h1', { tabindex: -1 }, u.title),
+      h('div', {}, h('p', { class: 'eyebrow' }, `ÜNİTE ${n}`), h('h1', { tabindex: -1 }, u.title), unitTopic(u),
         h('p', { class: 'muted' }, `${pr.seen}/${pr.total} kart görüldü · hatırlama gücü %${pr.strength} · ${pr.qRight}/${pr.qTotal} soru doğru`),
         lastUnitTest(n) ? h('p', { class: 'muted' }, `🏁 Son ünite sonu testi: ${lastUnitTest(n).score}/${lastUnitTest(n).total}`) : null)),
     h('div', { class: 'modes', style: { '--unit': u.color } }, modes.map(([e, t, d, fn]) =>
@@ -709,7 +734,7 @@ function runExam(st) {
         h('p', { class: 'lead' }, `Yaklaşık puan: ${Math.round((score / qs.length) * 100)}`)),
         h('section', { class: 'panel' }, h('h2', {}, 'Ünitelere göre'),
           byUnit.map(b => { const u = unitOf(b.n); return h('div', { class: 'bar-row', style: { '--unit': u.color } },
-            h('span', { class: 'bar-label' }, `${u.e} ${u.short}`), h('span', { class: 'bar' }, h('span', { style: { width: `${b.total ? (b.ok / b.total) * 100 : 0}%` } })), h('span', {}, `${b.ok}/${b.total}`)); })),
+            h('span', { class: 'bar-label' }, `${u.e} ${unitName(u)}`, unitTopic(u)), h('span', { class: 'bar' }, h('span', { style: { width: `${b.total ? (b.ok / b.total) * 100 : 0}%` } })), h('span', {}, `${b.ok}/${b.total}`)); })),
         weak.length ? h('p', { class: 'lead' }, `Önce şunlara dön: ${weak.map(w => `Ünite ${w.n}`).join(', ')}.`) : h('p', { class: 'lead' }, 'Bütün ünitelerde iyisin! 🎉'),
         h('section', {}, h('h2', {}, 'Yanlışlar'),
           r.filter(x => !x.ok).map(x => h('details', { class: 'wrong-item' },
@@ -728,7 +753,7 @@ function summaryPage() {
     h('p', { class: 'lead' }, 'Her kartın tek cümlelik cevabı ve hafıza ipucu. Sınavdan önceki gün baştan sona bir kez oku.'),
     h('div', { class: 'row no-print' }, btn('🖨️ Yazdır', () => print(), 'ghost')),
     units.map(u => h('section', { class: 'sum-unit', style: { '--unit': u.color } },
-      h('h2', {}, `${u.e} Ünite ${u.n} · ${u.title}`),
+      h('h2', {}, `${u.e} Ünite ${u.n} · ${u.title}`), unitTopic(u),
       h('ul', { class: 'sum-list' }, u.cards.map(c => h('li', {},
         h('span', { class: 'sum-q' }, c.q), h('span', { class: 'sum-a' }, c.a), c.h ? h('span', { class: 'sum-h' }, `🧠 ${c.h}`) : null))))));
 }
@@ -756,7 +781,7 @@ function progressPage() {
       }))),
     h('section', { class: 'panel' }, h('h2', {}, 'Ünitelere göre'),
       units.map(u => { const pr = S.unitProgress(u.n); return h('div', { class: 'bar-row', style: { '--unit': u.color } },
-        h('span', { class: 'bar-label' }, `${u.e} ${u.short}`), h('span', { class: 'bar' }, h('span', { style: { width: `${pr.strength}%` } })), h('span', {}, `%${pr.strength}`)); }),
+        h('span', { class: 'bar-label' }, `${u.e} ${unitName(u)}`, unitTopic(u)), h('span', { class: 'bar' }, h('span', { style: { width: `${pr.strength}%` } })), h('span', {}, `%${pr.strength}`)); }),
       h('p', { class: 'muted' }, 'Çubuk, kartların hatırlama gücünü gösterir. Kart doğru hatırlandıkça güçlenir.')),
     hard.length ? h('section', {}, h('h2', {}, 'En çok zorlanılan kartlar'),
       h('ul', { class: 'card-list' }, hard.map(c => h('li', {}, h('a', { href: `#/kart/${c.id}` }, h('span', {}, c.e), h('span', { class: 'grow' }, c.t), h('span', { class: 'dot learning' }, `Ünite ${c.unit}`)))))) : null);
